@@ -1073,13 +1073,20 @@ Lint/Void:
   - "/**/*.haml"
 MagicNumbers/Base: {}
 MagicNumbers/NoArgument:
-  Exclude:
-  - "/spec/**/*"
-  - "/**/spec/**/*"
+  ForbiddenNumerics: All
+  IgnoredMethods:
+  - "[]"
+  CheckArrays: true
+  CheckRanges: true
+  CheckHashes: false
   PermittedValues:
   - 0
   - 1
+  Exclude:
+  - "/spec/**/*"
+  - "/**/spec/**/*"
 MagicNumbers/NoDefault:
+  ForbiddenNumerics: All
   Exclude:
   - "/spec/**/*"
   - "/**/spec/**/*"
@@ -1087,12 +1094,15 @@ MagicNumbers/NoDefault:
   - 0
   - 1
 MagicNumbers/NoReturn:
-  Exclude:
-  - "/spec/**/*"
-  - "/**/spec/**/*"
+  ForbiddenNumerics: All
+  AllowedReturns:
+  - None
   PermittedReturnValues:
   - 0
   - 1
+  Exclude:
+  - "/spec/**/*"
+  - "/**/spec/**/*"
 Metrics/AbcSize:
   References:
   - https://wiki.c2.com/?AbcMetric
